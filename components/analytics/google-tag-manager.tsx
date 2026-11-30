@@ -1,4 +1,5 @@
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+// Container do cliente (Dourado Imóveis). A variável de ambiente pode sobrescrever.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NFKZHRJH";
 
 export const CONSENT_STORAGE_KEY = "cookie-consent-v1";
 
