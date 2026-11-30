@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { AnalyticsEvents } from "@/components/analytics/analytics-events";
+import { CookieConsent } from "@/components/analytics/cookie-consent";
+import {
+  GoogleTagManagerHead,
+  GoogleTagManagerNoScript,
+  isTrackingEnabled,
+} from "@/components/analytics/google-tag-manager";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
@@ -53,7 +59,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth">
+      <head>
+        <GoogleTagManagerHead />
+      </head>
       <body className={manrope.variable}>
+        <GoogleTagManagerNoScript />
         <a href="#conteudo" className="skip-link">
           Ir para o conteúdo
         </a>
@@ -62,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <WhatsAppFab />
         <AnalyticsEvents />
+        {isTrackingEnabled && <CookieConsent />}
       </body>
     </html>
   );
