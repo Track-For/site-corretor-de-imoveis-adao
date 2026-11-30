@@ -30,6 +30,7 @@ export function PropertyCard({
         href={propertyPath(property.slug)}
         className="property-card__media"
         data-track="select_property"
+        data-property-code={property.slug}
       >
         {primaryImage ? (
           <>

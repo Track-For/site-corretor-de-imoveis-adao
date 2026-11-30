@@ -216,6 +216,7 @@ export default async function PropertyPage({
             rel="noreferrer"
             data-track="whatsapp_click"
             data-destination="property_detail"
+            data-property-code={property.slug}
           >
             <WhatsappLogo size={20} weight="bold" aria-hidden="true" />
             Falar sobre este imóvel
