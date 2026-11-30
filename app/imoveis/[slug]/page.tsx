@@ -5,7 +5,7 @@ import { ArrowLeft, MapPin, WhatsappLogo } from "@phosphor-icons/react/dist/ssr"
 import { PropertyCard } from "@/components/properties/property-card";
 import { PropertyGallery } from "@/components/properties/property-gallery";
 import { PropertyVideo } from "@/components/properties/property-video";
-import { broker, siteUrl } from "@/lib/config/broker";
+import { absoluteUrl, broker, siteUrl } from "@/lib/config/broker";
 import {
   getProperties,
   getPropertyBySlug,
@@ -79,7 +79,7 @@ export default async function PropertyPage({
     name: property.title,
     description: property.description,
     url: `${siteUrl}${propertyPath(property.slug)}`,
-    image: property.images.map((image) => `${siteUrl}${image}`),
+    image: property.images.map(absoluteUrl),
     address: {
       "@type": "PostalAddress",
       addressLocality: property.city,

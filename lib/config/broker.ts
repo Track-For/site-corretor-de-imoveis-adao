@@ -18,6 +18,13 @@ export const broker = {
     "Base em Aparecida de Goiânia, com atendimento para outras regiões sob consulta",
 } as const;
 
+// Domínio oficial. A variável de ambiente pode sobrescrever (ex.: preview).
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://example.com";
+  "https://www.douradoimoveis.imb.br";
+
+// Transforma caminho relativo em URL absoluta; URLs completas (ex.: Supabase) ficam como estão.
+export function absoluteUrl(pathOrUrl: string) {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  return `${siteUrl}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
+}
