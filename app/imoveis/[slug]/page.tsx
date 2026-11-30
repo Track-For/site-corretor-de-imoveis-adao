@@ -18,6 +18,7 @@ import {
   statusLabels,
 } from "@/lib/utils/format";
 import { buildPropertyWhatsAppUrl } from "@/lib/utils/whatsapp";
+import { propertyLocation } from "@/lib/utils/location";
 
 export async function generateMetadata({
   params,
@@ -56,6 +57,9 @@ export default async function PropertyPage({
   const property = await getPropertyBySlug(decodeURIComponent(slug));
   if (!property) notFound();
 
+  const location = propertyLocation(property, true);
+  const mapQuery = encodeURIComponent(`${location}, Brasil`);
+
   const allProperties = await getProperties();
   const related = allProperties
     .filter(
@@ -83,6 +87,8 @@ export default async function PropertyPage({
     address: {
       "@type": "PostalAddress",
       addressLocality: property.city,
+      streetAddress: property.address,
+      addressRegion: property.state,
       addressCountry: "BR",
     },
     offers: {
@@ -154,7 +160,7 @@ export default async function PropertyPage({
           <h1>{property.title}</h1>
           <p className="property-address">
             <MapPin size={19} weight="duotone" aria-hidden="true" />
-            {property.city}
+            {location}
           </p>
           <strong className="property-price">
             {formatCurrency(property.price, property.purpose)}
@@ -168,6 +174,34 @@ export default async function PropertyPage({
           {property.videoUrl && (
             <PropertyVideo videoUrl={property.videoUrl} title={property.title} />
           )}
+
+          <section className="property-location" aria-labelledby="property-location-title">
+            <h2 id="property-location-title">Localização</h2>
+            <p>{location}</p>
+            {!property.address && (
+              <p className="property-location__note">
+                O mapa mostra a região{property.neighborhood ? " do bairro" : " da cidade"}.
+                Consulte o corretor para confirmar o endereço exato.
+              </p>
+            )}
+            <iframe
+              className="property-location__map"
+              title={`Mapa da localização: ${location}`}
+              src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+              className="button button--secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MapPin size={20} aria-hidden="true" />
+              Abrir no Google Maps
+            </a>
+          </section>
         </div>
 
         <aside className="property-contact">

@@ -11,6 +11,22 @@ do Supabase (Table Editor), sem precisar de nenhum sistema extra.
 4. Para adicionar um imóvel novo, clique em **Insert** → **Insert row**.
    Para editar um já existente, clique na linha e depois no campo que quer mudar.
 
+## Localização
+
+Em projetos existentes, execute uma vez o arquivo `supabase/localizacao.sql`
+no SQL Editor para adicionar os campos sem apagar os imóveis.
+
+| Campo | O que preencher |
+|---|---|
+| `cidade` | Cidade do imóvel (obrigatório). |
+| `bairro` | Bairro ou setor (opcional). |
+| `endereco` | Rua e número que podem aparecer publicamente (opcional). |
+| `estado` | Estado ou UF, por exemplo `GO` (opcional). |
+
+Os cards mostram bairro, cidade e estado. A página do imóvel mostra também o
+endereço e um mapa com botão para abrir no Google Maps. Sem endereço, o mapa
+mostra somente a região cadastrada e orienta o visitante a consultar o corretor.
+
 ## Campos obrigatórios
 
 Esses campos precisam estar preenchidos, senão o Supabase não deixa salvar:

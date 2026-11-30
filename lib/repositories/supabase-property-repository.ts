@@ -71,6 +71,9 @@ interface SupabaseRow {
   status: DbStatus;
   preco: number;
   cidade: string;
+  bairro?: string | null;
+  endereco?: string | null;
+  estado?: string | null;
   imagem_1?: string | null;
   imagem_2?: string | null;
   imagem_3?: string | null;
@@ -92,6 +95,9 @@ function fromRow(row: SupabaseRow): Property {
     status: STATUS_FROM_DB[row.status],
     price: Number(row.preco),
     city: row.cidade,
+    neighborhood: row.bairro?.trim() || undefined,
+    address: row.endereco?.trim() || undefined,
+    state: row.estado?.trim() || undefined,
     images: [
       row.imagem_1,
       row.imagem_2,

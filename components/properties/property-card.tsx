@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "@phosphor-icons/react/dist/ssr";
 import type { Property } from "@/lib/domain/property";
+import { propertyLocation } from "@/lib/utils/location";
 import {
   formatCurrency,
   propertyPath,
@@ -65,7 +66,7 @@ export function PropertyCard({
         <strong className="property-card__price">
           {formatCurrency(property.price, property.purpose)}
         </strong>
-        <p className="property-card__location"><MapPin size={15} aria-hidden="true" />{property.city}</p>
+        <p className="property-card__location"><MapPin size={15} aria-hidden="true" />{propertyLocation(property)}</p>
         <Link href={propertyPath(property.slug)} className="property-card__title">
           <h3>{property.title}</h3>
           <ArrowUpRight size={22} aria-hidden="true" />

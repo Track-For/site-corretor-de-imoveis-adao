@@ -25,6 +25,9 @@ export interface Property {
   status: PropertyStatus;
   price: number;
   city: string;
+  neighborhood?: string;
+  address?: string;
+  state?: string;
   images: string[];
   videoUrl?: string;
   createdAt: string;

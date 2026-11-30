@@ -36,6 +36,9 @@ create table public.properties (
   status public.status_enum not null default 'rascunho',
   preco numeric(14, 2) not null check (preco >= 0),
   cidade text not null,
+  bairro text,
+  endereco text,
+  estado text,
   -- Links das fotos, um por campo, na ordem de exibição. Cole a URL de
   -- cada foto direto no campo (imagem_1 é a capa). Deixe em branco os
   -- campos sem foto. As imagens em si ficam no Storage do Supabase; aqui
