@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -8,10 +8,15 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { broker } from "@/lib/config/broker";
 
-export const metadata: Metadata = {
-  title: "Sobre Adão",
-  description: `Conheça ${broker.legalName}, corretor de imóveis registrado no ${broker.creci}.`,
-  alternates: { canonical: "/sobre" },
+const title = "Sobre Adão";
+
+export const metadata = {
+  title,
+  ...pageMetadata({
+    path: "/sobre",
+    title,
+    description: `Conheça ${broker.legalName}, corretor de imóveis registrado no ${broker.creci}.`,
+  }),
 };
 
 export default function AboutPage() {

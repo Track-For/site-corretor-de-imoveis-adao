@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isDemoCatalog, pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { PropertyCard } from "@/components/properties/property-card";
@@ -18,12 +19,16 @@ export async function generateMetadata({
   const params = await searchParams;
   const hasFilters = Object.values(params).some(Boolean);
 
+  const title = "Imóveis para comprar ou alugar em Aparecida de Goiânia";
   return {
-    title: "Imóveis para comprar ou alugar",
-    description:
-      "Consulte imóveis para compra e locação com atendimento direto de Adão, corretor registrado no CRECI-GO 8627.",
-    alternates: { canonical: "/imoveis" },
-    robots: hasFilters ? { index: false, follow: true } : undefined,
+    title,
+    ...pageMetadata({
+      path: "/imoveis",
+      title,
+      description:
+        "Consulte imóveis para compra e locação com atendimento direto de Adão, corretor registrado no CRECI-GO 8627.",
+      noIndex: hasFilters || isDemoCatalog,
+    }),
   };
 }
 

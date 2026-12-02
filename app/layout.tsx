@@ -10,7 +10,8 @@ import {
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
-import { broker, siteUrl } from "@/lib/config/broker";
+import { broker } from "@/lib/config/broker";
+import { isPreview, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -21,35 +22,10 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: `${broker.displayName} | ${broker.creci}`,
-    template: `%s | ${broker.displayName}`,
-  },
-  description:
-    "Compra, venda e locação de imóveis com atendimento direto do corretor em Aparecida de Goiânia e região sob consulta.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    siteName: broker.displayName,
-    title: `${broker.displayName} | ${broker.creci}`,
-    description:
-      "Atendimento imobiliário direto para comprar, vender ou alugar.",
-    images: [
-      {
-        url: "/images/hero-casa-conceitual.webp",
-        width: 1536,
-        height: 1024,
-        alt: "Casa contemporânea usada como imagem conceitual",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: broker.displayName,
-    description: "Atendimento imobiliário direto e personalizado.",
-    images: ["/images/hero-casa-conceitual.webp"],
-  },
+  title: { default: site.title, template: `%s | ${broker.displayName}` },
+  description: site.description,
+  robots: isPreview ? { index: false, follow: false } : undefined,
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   icons: {
     icon: "/images/Logo_Adão-removebg-preview.png",
     apple: "/images/Logo_Adão-removebg-preview.png",
@@ -58,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" data-scroll-behavior="smooth">
+    <html lang={site.language} data-scroll-behavior="smooth">
       <head>
         <GoogleTagManagerHead />
       </head>
