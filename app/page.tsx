@@ -94,12 +94,13 @@ export default async function HomePage() {
               <span aria-hidden="true" /> Dourado Imóveis · Goiás
             </p>
             <h1 id="hero-title">
-              <span className="hero__title-line">O imóvel certo para</span>
-              <span className="hero__title-line">o seu próximo <em>capítulo</em></span>
+              <span className="hero__title-line">Corretor de imóveis</span>
+              <span className="hero__title-line">em <em>{broker.address.city}</em></span>
             </h1>
             <p className="hero__description">
-              Imóveis em Aparecida de Goiânia e região. Uma seleção cuidadosa,
-              com Adão ao seu lado em cada decisão.
+              Adão de Souza Dourado, {broker.creci}. Atendimento direto para
+              comprar, vender ou alugar imóveis em Aparecida de Goiânia e
+              outras cidades sob consulta.
             </p>
           </div>
           <div className="hero__actions">
