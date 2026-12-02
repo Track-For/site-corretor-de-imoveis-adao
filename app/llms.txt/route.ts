@@ -1,4 +1,5 @@
-import { absoluteUrl, broker, siteUrl } from "@/lib/config/broker";
+import { broker } from "@/lib/config/broker";
+import { absoluteUrl, isDemoCatalog, site } from "@/lib/site";
 import { getProperties } from "@/lib/repositories/properties";
 import {
   formatCurrency,
@@ -16,9 +17,7 @@ function oneLine(text: string, max = 280) {
 }
 
 export async function GET() {
-  const properties = (await getProperties()).filter(
-    (property) => property.status === "available",
-  );
+  const properties = isDemoCatalog ? [] : await getProperties({ status: "available" });
 
   const catalog = properties.length
     ? properties
@@ -33,9 +32,9 @@ export async function GET() {
 
   const body = `# ${broker.displayName}
 
-> ${broker.displayName} é a marca do corretor de imóveis ${broker.firstName} (${broker.legalName}), ${broker.creci}, com base em ${broker.address.city}/${broker.address.state}. Compra, venda e locação de casas, apartamentos, terrenos, imóveis comerciais e rurais, com atendimento direto do corretor pelo WhatsApp.
+> ${site.description} O atendimento inclui casas, apartamentos, terrenos, imóveis comerciais e rurais.
 
-Site oficial: ${siteUrl}
+Site oficial: ${absoluteUrl("/")}
 
 ## Imóveis disponíveis
 
@@ -43,12 +42,13 @@ ${catalog}
 
 ## Páginas principais
 
-- [Início](${siteUrl}/): apresentação do corretor e imóveis em destaque
-- [Imóveis](${siteUrl}/imoveis): catálogo com filtros por finalidade, tipo, cidade e preço
-- [Serviços](${siteUrl}/servicos): compra, venda, locação e atendimento regional
-- [Sobre](${siteUrl}/sobre): perfil profissional e forma de atendimento
-- [Contato](${siteUrl}/contato): WhatsApp, telefones, e-mail e formulário
-- [Privacidade](${siteUrl}/privacidade): tratamento de dados pessoais
+- [Início](${absoluteUrl("/")}): apresentação do corretor e imóveis em destaque
+- [Imóveis](${absoluteUrl("/imoveis")}): catálogo com filtros por finalidade, tipo, cidade e preço
+- [Serviços](${absoluteUrl("/servicos")}): compra, venda, locação e atendimento regional
+- [Sobre](${absoluteUrl("/sobre")}): perfil profissional e forma de atendimento
+- [Contato](${absoluteUrl("/contato")}): WhatsApp, telefones, e-mail e formulário
+- [Perguntas frequentes](${absoluteUrl("/#faq-title")}): busca, anúncio, visita, tipos de imóvel e regiões atendidas
+- [Privacidade](${absoluteUrl("/privacidade")}): tratamento de dados pessoais
 
 ## Área de atendimento
 

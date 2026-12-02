@@ -1,10 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { broker } from "@/lib/config/broker";
 
-export const metadata: Metadata = {
-  title: "Política de privacidade",
-  description: "Informações sobre o tratamento de dados enviados pelo site.",
-  alternates: { canonical: "/privacidade" },
+const title = "Política de privacidade";
+
+export const metadata = {
+  title,
+  ...pageMetadata({
+    path: "/privacidade",
+    title,
+    description: "Informações sobre o tratamento de dados enviados pelo site.",
+    noIndex: true,
+  }),
 };
 
 export default function PrivacyPage() {

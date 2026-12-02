@@ -5,7 +5,10 @@ import { ArrowLeft, MapPin, WhatsappLogo } from "@phosphor-icons/react/dist/ssr"
 import { PropertyCard } from "@/components/properties/property-card";
 import { PropertyGallery } from "@/components/properties/property-gallery";
 import { PropertyVideo } from "@/components/properties/property-video";
-import { absoluteUrl, broker, siteUrl } from "@/lib/config/broker";
+import { JsonLd } from "@/components/json-ld";
+import { broker } from "@/lib/config/broker";
+import { absoluteUrl, isDemoCatalog, pageMetadata } from "@/lib/site";
+import { realEstateAgentId } from "@/lib/structured-data";
 import {
   getProperties,
   getPropertyBySlug,
@@ -30,21 +33,22 @@ export async function generateMetadata({
   if (!property) return { title: "Imóvel não encontrado" };
 
   const title = `${property.title} em ${property.city}`;
-  const description = `${propertyTypeLabels[property.propertyType]} para ${purposeLabels[property.purpose].toLowerCase()} em ${property.city}.`;
+  const description = property.description.replace(/\s+/g, " ").trim();
+  const summary = description.length > 160
+    ? `${description.slice(0, 159).trimEnd()}…`
+    : description;
 
   return {
     title,
-    description,
-    alternates: { canonical: propertyPath(property.slug) },
-    robots: property.status === "inactive" ? { index: false, follow: true } : undefined,
-    openGraph: {
-      type: "website",
+    ...pageMetadata({
+      path: propertyPath(property.slug),
       title,
-      description,
-      images: property.images[0]
-        ? [{ url: property.images[0], alt: property.title }]
-        : [],
-    },
+      description: summary || title,
+      image: property.images[0]
+        ? { url: property.images[0], alt: property.title }
+        : undefined,
+      noIndex: isDemoCatalog || property.status === "inactive" || property.status === "draft",
+    }),
   };
 }
 
@@ -82,7 +86,7 @@ export default async function PropertyPage({
     "@type": typeMap[property.propertyType],
     name: property.title,
     description: property.description,
-    url: `${siteUrl}${propertyPath(property.slug)}`,
+    url: absoluteUrl(propertyPath(property.slug)),
     image: property.images.map(absoluteUrl),
     address: {
       "@type": "PostalAddress",
@@ -99,11 +103,11 @@ export default async function PropertyPage({
         property.status === "available"
           ? "https://schema.org/InStock"
           : "https://schema.org/SoldOut",
-      seller: {
+      offeredBy: {
         "@type": "RealEstateAgent",
+        "@id": realEstateAgentId,
         name: broker.displayName,
-        telephone: broker.phonePrimary,
-        sameAs: [broker.instagramUrl],
+        url: absoluteUrl("/"),
       },
     },
   };
@@ -112,32 +116,26 @@ export default async function PropertyPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: siteUrl },
+      { "@type": "ListItem", position: 1, name: "Início", item: absoluteUrl("/") },
       {
         "@type": "ListItem",
         position: 2,
         name: "Imóveis",
-        item: `${siteUrl}/imoveis`,
+        item: absoluteUrl("/imoveis"),
       },
       {
         "@type": "ListItem",
         position: 3,
         name: property.title,
-        item: `${siteUrl}${propertyPath(property.slug)}`,
+        item: absoluteUrl(propertyPath(property.slug)),
       },
     ],
   };
 
   return (
     <main id="conteudo" className="property-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      {!isDemoCatalog && <JsonLd data={jsonLd} />}
+      <JsonLd data={breadcrumbJsonLd} />
 
       <div className="shell property-back">
         <Link href="/imoveis">

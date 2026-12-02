@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -9,11 +9,15 @@ import {
   MapTrifold,
 } from "@phosphor-icons/react/dist/ssr";
 
-export const metadata: Metadata = {
-  title: "Serviços imobiliários",
-  description:
-    "Compra, venda e locação de casas, apartamentos, terrenos, imóveis rurais e comerciais com atendimento direto.",
-  alternates: { canonical: "/servicos" },
+const title = "Serviços imobiliários";
+
+export const metadata = {
+  title,
+  ...pageMetadata({
+    path: "/servicos",
+    title,
+    description: "Compra, venda e locação de casas, apartamentos, terrenos, imóveis rurais e comerciais com atendimento direto.",
+  }),
 };
 
 const services = [

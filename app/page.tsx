@@ -9,12 +9,21 @@ import { HomeExperience } from "@/components/home/home-experience";
 import { Reveal } from "@/components/motion/reveal";
 import { PropertyCard } from "@/components/properties/property-card";
 import { QuickSearch } from "@/components/properties/quick-search";
-import { broker, siteUrl } from "@/lib/config/broker";
+import { JsonLd } from "@/components/json-ld";
+import { broker } from "@/lib/config/broker";
+import { pageMetadata, site } from "@/lib/site";
+import { homeStructuredData } from "@/lib/structured-data";
 import {
   getFeaturedProperties,
   getProperties,
 } from "@/lib/repositories/properties";
 import { buildGeneralWhatsAppUrl } from "@/lib/utils/whatsapp";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: site.title,
+  description: site.description,
+});
 
 const faqs = [
   {
@@ -50,44 +59,9 @@ export default async function HomePage() {
     getProperties(),
   ]);
   const cities = [...new Set(allProperties.map((property) => property.city))];
-  const realEstateAgentJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: broker.displayName,
-    legalName: broker.legalName,
-    url: siteUrl,
-    telephone: [broker.phonePrimary, broker.phoneSecondary],
-    email: broker.emails,
-    sameAs: [broker.instagramUrl],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: broker.address.city,
-      addressRegion: broker.address.state,
-      addressCountry: broker.address.country,
-    },
-    areaServed: broker.address.city,
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
-
   return (
     <main id="conteudo">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(realEstateAgentJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={homeStructuredData(faqs)} />
 
       <HomeExperience>
       <section className="hero" aria-labelledby="hero-title">

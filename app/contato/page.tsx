@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import {
   Envelope,
   InstagramLogo,
@@ -9,10 +9,15 @@ import {
 import { broker } from "@/lib/config/broker";
 import { buildGeneralWhatsAppUrl } from "@/lib/utils/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Contato",
-  description: `Fale com Adão pelo WhatsApp, Instagram, telefone ou e-mail. ${broker.creci}.`,
-  alternates: { canonical: "/contato" },
+const title = "Contato";
+
+export const metadata = {
+  title,
+  ...pageMetadata({
+    path: "/contato",
+    title,
+    description: `Fale com Adão pelo WhatsApp, Instagram, telefone ou e-mail. ${broker.creci}.`,
+  }),
 };
 
 export default function ContactPage() {

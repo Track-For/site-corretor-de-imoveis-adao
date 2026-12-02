@@ -1,27 +1,29 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/config/broker";
+import { absoluteUrl, isDemoCatalog, isPreview } from "@/lib/site";
 import { getProperties } from "@/lib/repositories/properties";
 import { propertyPath } from "@/lib/utils/format";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (isPreview) return [];
+
+  const pages = ["/", "/sobre", "/servicos", "/contato"].map((path) => ({
+    url: absoluteUrl(path),
+  }));
+  if (isDemoCatalog) return pages;
+
   const properties = await getProperties();
-  const publicPages = ["", "/imoveis", "/sobre", "/servicos", "/contato"];
 
   return [
-    ...publicPages.map((path) => ({
-      url: `${siteUrl}${path}`,
-      lastModified: new Date(),
-      changeFrequency:
-        path === "/imoveis" ? ("daily" as const) : ("monthly" as const),
-      priority: path === "" ? 1 : path === "/imoveis" ? 0.9 : 0.7,
-    })),
+    ...pages,
+    { url: absoluteUrl("/imoveis") },
     ...properties
-      .filter((property) => !["draft", "inactive"].includes(property.status))
-      .map((property) => ({
-        url: `${siteUrl}${propertyPath(property.slug)}`,
-        lastModified: new Date(property.updatedAt),
-        changeFrequency: "weekly" as const,
-        priority: 0.8,
-      })),
+      .filter(({ status }) => status !== "draft" && status !== "inactive")
+      .map(({ slug, updatedAt }) => {
+        const lastModified = new Date(updatedAt);
+        return {
+          url: absoluteUrl(propertyPath(slug)),
+          lastModified: Number.isNaN(lastModified.getTime()) ? undefined : lastModified,
+        };
+      }),
   ];
 }
