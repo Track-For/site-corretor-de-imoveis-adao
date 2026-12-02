@@ -8,8 +8,8 @@ export const siteUrl =
 export const site = {
   language: "pt-BR",
   locale: "pt_BR",
-  title: `Imóveis em ${broker.address.city} | ${broker.displayName}`,
-  description: `Compra, venda e locação de imóveis em Aparecida de Goiânia com atendimento direto de Adão de Souza Dourado, corretor ${broker.creci}. Outras regiões sob consulta.`,
+  title: `Corretor de imóveis em ${broker.address.city} | ${broker.displayName}`,
+  description: `${broker.legalName}, corretor de imóveis em ${broker.address.city} (${broker.creci}). Atendimento direto para comprar, vender ou alugar imóveis.`,
   image: {
     url: "/images/hero-casa-conceitual.webp",
     alt: "Imagem conceitual de uma casa contemporânea",
